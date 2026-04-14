@@ -1,0 +1,100 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject>
+  <actions/>
+  <description></description>
+  <displayName>${DISPLAY_NAME}</displayName>
+
+  <properties>
+    <org.jenkinsci.plugins.docker.workflow.declarative.FolderConfig>
+      <dockerLabel></dockerLabel>
+      <registry/>
+    </org.jenkinsci.plugins.docker.workflow.declarative.FolderConfig>
+  </properties>
+
+  <folderViews class="jenkins.branch.MultiBranchProjectViewHolder">
+    <owner class="org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject"
+           reference="../.."/>
+  </folderViews>
+
+  <healthMetrics>
+    <jenkins.branch.PrimaryBranchHealthMetric/>
+  </healthMetrics>
+
+  <icon class="jenkins.branch.MetadataActionFolderIcon">
+    <owner class="org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject"
+           reference="../.."/>
+  </icon>
+
+  <orphanedItemStrategy
+    class="com.cloudbees.hudson.plugins.folder.computed.DefaultOrphanedItemStrategy">
+    <pruneDeadBranches>true</pruneDeadBranches>
+    <daysToKeep>7</daysToKeep>
+    <numToKeep>-1</numToKeep>
+    <abortBuilds>false</abortBuilds>
+  </orphanedItemStrategy>
+
+  <triggers>
+    <com.cloudbees.hudson.plugins.folder.computed.PeriodicFolderTrigger>
+      <spec>H H/4 * * *</spec>
+      <interval>86400000</interval>
+    </com.cloudbees.hudson.plugins.folder.computed.PeriodicFolderTrigger>
+
+    <com.igalg.jenkins.plugins.mswt.trigger.ComputedFolderWebHookTrigger>
+      <spec></spec>
+      <token>${WEBHOOK_TOKEN}</token>
+    </com.igalg.jenkins.plugins.mswt.trigger.ComputedFolderWebHookTrigger>
+  </triggers>
+
+  <disabled>false</disabled>
+
+  <sources class="jenkins.branch.MultiBranchProject$BranchSourceList">
+    <data>
+      <jenkins.branch.BranchSource>
+        <source class="jenkins.plugins.git.GitSCMSource">
+          <id>${SCM_ID}</id>
+          <remote>${GIT_URL}</remote>
+          <credentialsId></credentialsId>
+
+          <traits>
+            <jenkins.plugins.git.traits.BranchDiscoveryTrait/>
+            <jenkins.plugins.git.traits.TagDiscoveryTrait/>
+            <jenkins.plugins.git.traits.CloneOptionTrait>
+              <extension class="hudson.plugins.git.extensions.impl.CloneOption">
+                <shallow>false</shallow>
+                <noTags>false</noTags>
+                <reference></reference>
+                <honorRefspec>false</honorRefspec>
+              </extension>
+            </jenkins.plugins.git.traits.CloneOptionTrait>
+          </traits>
+        </source>
+
+        <strategy class="jenkins.branch.DefaultBranchPropertyStrategy">
+          <properties class="empty-list"/>
+        </strategy>
+
+        <buildStrategies>
+          <jenkins.branch.buildstrategies.basic.AnyBranchBuildStrategyImpl>
+            <strategies>
+              <jenkins.branch.buildstrategies.basic.TagBuildStrategyImpl>
+                <atLeastMillis>-1</atLeastMillis>
+                <atMostMillis>604800000</atMostMillis>
+              </jenkins.branch.buildstrategies.basic.TagBuildStrategyImpl>
+              <jenkins.branch.buildstrategies.basic.BranchBuildStrategyImpl/>
+            </strategies>
+          </jenkins.branch.buildstrategies.basic.AnyBranchBuildStrategyImpl>
+        </buildStrategies>
+
+      </jenkins.branch.BranchSource>
+    </data>
+
+    <owner class="org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject"
+           reference="../.."/>
+  </sources>
+
+  <factory class="org.jenkinsci.plugins.workflow.multibranch.WorkflowBranchProjectFactory">
+    <owner class="org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject"
+           reference="../.."/>
+    <scriptPath>Jenkinsfile</scriptPath>
+  </factory>
+</org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject>
